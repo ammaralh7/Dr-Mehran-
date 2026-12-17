@@ -1,20 +1,29 @@
 # Dr. Mehran apps
 
-Two patient-facing health apps for Dr. Mehran, launching in the US.
+**Kidney ABCDE**: one patient-facing app for the ABCDE of kidney health (Albuminuria, Blood pressure, Cholesterol, Diabetes, eGFR), launching in the US.
 
-| App | Folder | Status |
+## Mockup
+
+Interactive mockup with sample data: [`docs/mockup/index.html`](docs/mockup/index.html)
+
+Live page (once GitHub Pages is on for the `/docs` folder): https://ammaralh7.github.io/Dr-Mehran-/mockup/
+
+Open it on a phone for the full-screen app, or on a computer to see it in a phone frame next to the proposal.
+
+## Code
+
+| Part | Folder | Status |
 | --- | --- | --- |
-| **KidneyWell**: kidney health tracking and education | [`apps/kidneywell`](apps/kidneywell) | Phase 1 foundation built |
-| **Hypertension Hub**: blood pressure tracking and management | [`apps/hypertension-hub`](apps/hypertension-hub) | Phase 1 foundation built |
-| Shared UI kit, theming and storage | [`packages/shared`](packages/shared) | Used by both apps |
+| **Kidney ABCDE** app | [`apps/abcde`](apps/abcde) | In progress: the KidneyWell and Hypertension Hub foundations are being merged into this one app |
+| Shared UI kit, theming and storage | [`packages/shared`](packages/shared) | Used by the app |
 
-Both are Expo (React Native + TypeScript) apps for iOS and Android, kept in one npm workspace so they share code. See [`docs/PLAN.md`](docs/PLAN.md) for the build plan and the decisions still open.
+The app is built with Expo (React Native + TypeScript) for iOS and Android, in an npm workspace with the shared package. See [`docs/PLAN.md`](docs/PLAN.md) for the build plan and the decisions still open.
 
 ## Getting started
 
 ```bash
 npm install                     # once, from this folder
-cd apps/kidneywell              # or apps/hypertension-hub
+cd apps/abcde
 npx expo start
 ```
 
