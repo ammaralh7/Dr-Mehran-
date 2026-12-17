@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TextInput,
   View,
+  type TextInputProps,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -13,29 +14,41 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BottomTabInset, MaxContentWidth, Radius, Spacing, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
+/**
+ * Scrollable page. `variant="tab"` is a tab's root screen: large title, top
+ * safe area, room for the tab bar. `variant="stack"` is a screen pushed over
+ * the tabs: the native header shows the title and handles the top inset.
+ */
 export function Screen({
   title,
   subtitle,
+  variant = 'tab',
   children,
 }: {
-  title: string;
+  title?: string;
   subtitle?: string;
+  variant?: 'tab' | 'stack';
   children: ReactNode;
 }) {
   const theme = useTheme();
+  const tab = variant === 'tab';
   return (
-    <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: theme.background }]}>
+    <SafeAreaView edges={tab ? ['top'] : ['bottom']} style={[styles.flex, { backgroundColor: theme.background }]}>
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, !tab && styles.stackContent]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag">
         <View style={styles.column}>
-          <View style={styles.header}>
-            <ThemedText type="title" accessibilityRole="header">
-              {title}
-            </ThemedText>
-            {subtitle ? <ThemedText themeColor="textSecondary">{subtitle}</ThemedText> : null}
-          </View>
+          {title || subtitle ? (
+            <View style={styles.header}>
+              {title ? (
+                <ThemedText type="title" accessibilityRole="header">
+                  {title}
+                </ThemedText>
+              ) : null}
+              {subtitle ? <ThemedText themeColor="textSecondary">{subtitle}</ThemedText> : null}
+            </View>
+          ) : null}
           {children}
         </View>
       </ScrollView>
@@ -151,6 +164,49 @@ export function NumberField({
   suffix?: string;
   decimal?: boolean;
 }) {
+  return (
+    <InputField
+      label={label}
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      suffix={suffix}
+      keyboardType={decimal ? 'decimal-pad' : 'number-pad'}
+      inputMode={decimal ? 'decimal' : 'numeric'}
+    />
+  );
+}
+
+/** A calendar date typed as MM/DD/YYYY; parse it with parseUsDate(). */
+export function DateField({
+  label,
+  value,
+  onChangeText,
+}: {
+  label: string;
+  value: string;
+  onChangeText: (text: string) => void;
+}) {
+  return (
+    <InputField
+      label={label}
+      value={value}
+      onChangeText={onChangeText}
+      placeholder="MM/DD/YYYY"
+      keyboardType="numbers-and-punctuation"
+      maxLength={10}
+    />
+  );
+}
+
+function InputField({
+  label,
+  suffix,
+  ...input
+}: { label: string; suffix?: string } & Pick<
+  TextInputProps,
+  'value' | 'onChangeText' | 'placeholder' | 'keyboardType' | 'inputMode' | 'maxLength'
+>) {
   const theme = useTheme();
   return (
     <View style={styles.field}>
@@ -158,13 +214,9 @@ export function NumberField({
       <View style={[styles.inputRow, { borderColor: theme.border, backgroundColor: theme.background }]}>
         <TextInput
           accessibilityLabel={label}
-          value={value}
-          onChangeText={onChangeText}
-          placeholder={placeholder}
           placeholderTextColor={theme.textSecondary}
-          keyboardType={decimal ? 'decimal-pad' : 'number-pad'}
-          inputMode={decimal ? 'decimal' : 'numeric'}
           style={[styles.input, { color: theme.text }]}
+          {...input}
         />
         {suffix ? <ThemedText themeColor="textSecondary">{suffix}</ThemedText> : null}
       </View>
@@ -197,6 +249,9 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.five,
     alignItems: 'center',
+  },
+  stackContent: {
+    paddingBottom: Spacing.five,
   },
   column: {
     width: '100%',
