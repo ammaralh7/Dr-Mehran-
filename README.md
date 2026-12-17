@@ -6,7 +6,7 @@
 
 Interactive mockup with sample data: [`docs/mockup/index.html`](docs/mockup/index.html)
 
-Live page (once GitHub Pages is on for the `/docs` folder): https://ammaralh7.github.io/Dr-Mehran-/mockup/
+Live page: https://ammaralh7.github.io/Dr-Mehran-/mockup/ (published from the `gh-pages` branch; add `#profile` to the link to open the sample profile)
 
 Open it on a phone for the full-screen app, or on a computer to see it in a phone frame next to the proposal.
 
